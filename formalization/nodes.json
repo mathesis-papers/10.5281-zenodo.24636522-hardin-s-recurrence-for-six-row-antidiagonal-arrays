@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:hardin233261-antidiagonal-recurrence:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+      },
+      "lineage": "collected:hardin233261-antidiagonal-recurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin233261-antidiagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "For every integer $n>16$, $a_n=\\sum_{j=1}^{10} b_j a_{n-j}$, where\n\\[\n\\begin{array}{r@{\\quad}r@{\\qquad\\quad}r@{\\quad}r}\nj&b_j&j&b_j\\\\ \\midrule\n1&1984&6&1907721393668096\\\\\n2&-1282048&7&-214149680718675968\\\\\n3&346292224&8&12624715655426342912\\\\\n4&-27028094976&9&-384499321786383466496\\\\\n5&-6584184864768&10&4759259971017064316928\n\\end{array}\n\\]\nThe same coefficients do not give the equality at $n=16$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrence for six-row antidiagonal arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin233261-antidiagonal-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:hardin233261-antidiagonal-recurrence:2:s2",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+      },
+      "lineage": "collected:hardin233261-antidiagonal-recurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin233261-antidiagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "For every $n\\ge 2$, $48a_n=64^n(L_n+6)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrence for six-row antidiagonal arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin233261-antidiagonal-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:hardin233261-antidiagonal-recurrence:2:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+      },
+      "lineage": "collected:hardin233261-antidiagonal-recurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin233261-antidiagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "The least order of a homogeneous constant-coefficient recurrence for $(a_n)$ that holds for all sufficiently large $n$ is $10$, even with complex coefficients.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrence for six-row antidiagonal arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin233261-antidiagonal-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:hardin233261-antidiagonal-recurrence:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+      },
+      "lineage": "collected:hardin233261-antidiagonal-recurrence:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin233261-antidiagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "For $n\\ge16$, $L_n=\\sum_{j=1}^9 q_jL_{n-j}$, where\n\\[\n(q_j)_{j=1}^{9}=(30,-283,1038,-573,-6705,21056,-27636,17216,-4128).\n\\]\nAt $n=15$ the residual is $1\\,664\\,395\\,776$. The least eventual order over $\\mathbb C$ is nine.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrence for six-row antidiagonal arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin233261-antidiagonal-recurrence"
+    }
+  ]
+}

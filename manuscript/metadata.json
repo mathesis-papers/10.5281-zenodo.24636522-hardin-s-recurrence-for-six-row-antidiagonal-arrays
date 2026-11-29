@@ -1,0 +1,15 @@
+{
+  "id": "hardin233261-antidiagonal-recurrence",
+  "revision": 2,
+  "problem_ids": ["hardin233261"],
+  "title": "Hardin's recurrence for six-row antidiagonal arrays",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "license": "cc-by-4.0",
+  "topic": "Exact enumeration; antidiagonal array colorings; transfer matrices",
+  "abstract": "We sharpen R. H. Hardin's ten-lag recurrence for widths n > 16 (OEIS A233261, revision 8, Formula). A direct column transfer recovers the recurrence and shows that it fails at width 16 and that no homogeneous constant-coefficient recurrence of smaller order holds even on a tail. The same calculation gives sharp onset and minimal eventual order for Hardin's related nine-lag recurrence for three colors.",
+  "summary": "HardinA233261Literal.result and HardinA233159Row.result prove the recurrences for widths n > 16 and n >= 16, respectively. HardinA233261Literal.counting_bridge proves the weighted count for n >= 2. Finite transfer and Hankel checks with written proofs give the boundary failures and the least eventual orders ten and nine.",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+}

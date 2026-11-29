@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hardin's recurrence for six-row antidiagonal arrays},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Combinatorics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Hardin's recurrence for six-row antidiagonal arrays}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sharpen R.~H. Hardin's ten-lag recurrence for widths $n>16$ (OEIS A233261, revision~8, \textsc{Formula}). A direct column transfer recovers the recurrence and shows that it fails at width $16$ and that no homogeneous constant-coefficient recurrence of smaller order holds even on a tail. The same calculation gives sharp onset and minimal eventual order for Hardin's related nine-lag recurrence for three colors.
+\end{abstract}
+
+\section{The recurrence}
+Hardin lists a recurrence empirically for the sixth row of the antidiagonal array table \cite[\textsc{Name}, \textsc{Formula}]{entry}. Ma and Zhang proved the recurrences for all empirical rows of the parent table \cite[\textsc{Formula}, empirical rows]{parent} by a transfer on color patterns \cite[\S2.2, Corollary~5]{strip}. We give a direct transfer on named pair labels and determine the exact onset and least eventual order for row six. The row-major normalization is handled separately by counting the admissible lifts.
+
+For a positive integer $n$, let $a_n$ count the $6\times n$ arrays with entries in $\{0,1,2,3,4,5\}$. Rows and columns start at zero. The horizontal bonds are $(r,j)(r,j+1)$; the antidiagonal bonds are $(r,j+1)(r+1,j)$. In each bond the entries must differ and must not sum to five. The top-left entry is zero. In row-major order, each occurrence of $2,3$ or $4$ has a strictly earlier $1$, and each occurrence of $3$ has a strictly earlier $2$. Colors may be absent. There is no vertical bond.
+
+\begin{theorem}\label{thm:main}
+For every integer $n>16$, $a_n=\sum_{j=1}^{10} b_j a_{n-j}$, where
+\[
+\begin{array}{r@{\quad}r@{\qquad\quad}r@{\quad}r}
+j&b_j&j&b_j\\ \midrule
+1&1984&6&1907721393668096\\
+2&-1282048&7&-214149680718675968\\
+3&346292224&8&12624715655426342912\\
+4&-27028094976&9&-384499321786383466496\\
+5&-6584184864768&10&4759259971017064316928
+\end{array}
+\]
+The same coefficients do not give the equality at $n=16$.
+\end{theorem}
+
+\section{Counting lifts of pair colorings}
+Replace the entries of each complementary pair $\{0,5\},\{1,4\},\{2,3\}$ by a common label. A bond is allowed precisely when its two labels differ: within a pair the entries are equal or sum to five, and across pairs neither can happen. Write $L_n$ for the number of proper colorings of the bond graph using three available named pair labels, without any first-occurrence constraints.
+
+Britnell and Wildon use related complementary-pair normalization for one-row arrays \cite[\S8, Proposition~8.1]{britnell}. Here the six-row bond graph determines the two-pair correction.
+
+\begin{proposition}\label{prop:bridge}
+For every $n\ge 2$, $48a_n=64^n(L_n+6)$.
+\end{proposition}
+\begin{proof}
+Ignore the names of the pair labels for a moment and order the nonempty classes by first occurrence. The first class must be $\{0,5\}$, introduced by $0$ at the top left. If a second class occurs, its first member must be $1$: an initial $4$, $2$ or $3$ would violate the requirement of an earlier $1$. Thus that class is $\{1,4\}$. If a third occurs, its first member must be $2$, because a first $3$ would have no earlier $2$. Conversely these choices suffice: later cells of any class can use either member of its pair independently. A pattern with $k$ classes therefore has exactly $2^{6n-k}$ lifts to the arrays being counted.
+
+A horizontal bond forces at least two classes for $n\ge2$. Each pattern with two or three classes represents exactly six named colorings: there are $3\cdot2$ assignments to two ordered classes and $3\cdot2\cdot1$ to three. There is exactly one two-class pattern. Indeed, with two labels a right-column cell in row $r<5$ differs from the left-column cells in rows $r,r+1$, which must then agree. Thus every left column of an adjacent pair is constant. The horizontal bonds force the entire right column to have the opposite label, so the columns alternate. Conversely this pattern is proper. There are $L_n/6-1$ three-class patterns, giving
+\[
+a_n=2^{6n-2}+\left(\frac{L_n}{6}-1\right)2^{6n-3}
+    =\frac{64^n}{48}(L_n+6).\qedhere
+\]
+\end{proof}
+
+\section{The transfer identity}
+Let $C=\{0,1,2\}^6$ be the set of columns. For $u,v\in C$, set $T_{uv}=1$ if $v_r\ne u_r$ for $0\le r\le5$ and $v_r\ne u_{r+1}$ for $0\le r<5$, and set it to zero otherwise. For the all-ones vector $\mathbf1$ indexed by $C$, define $w_m=T^m\mathbf1$. For each $u$, $w_m(u)$ counts the continuations by $m$ columns starting at $u$: the assertion holds at $m=0$, and the first new column gives the sum over the allowed successors. It follows that $L_n=\mathbf1^{\mathsf T}w_{n-1}$ for all $n\ge1$.
+
+The finite identity used here is
+\begin{equation}\label{eq:vector}
+ w_{16}=\sum_{j=1}^{10}d_jw_{16-j}.
+\end{equation}
+Here $(d_j)_{j=1}^{10}=(31,-313,1321,-1611,-6132,27761,-48692,44852,-21344,4128)$.
+The following pseudocode specifies the entire integer check; the accompanying \texttt{verify.py} also computes these same 729 residuals. All bounds in the pseudocode are inclusive. For a given $u$, the choices of $v_r$ come from deleting $u_r$ and (if $r<5$) $u_{r+1}$ from $\{0,1,2\}$. These choices are independent across rows, so their Cartesian product is exactly the successor set.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{for each $u\in C$: $w_0(u)\gets 1$}\\
+\texttt{for $m=1,\ldots,16$:}\\
+\quad\texttt{for each $u\in C$: $w_m(u)\gets\sum_{v:\,T_{uv}=1}w_{m-1}(v)$}\\
+\texttt{for each $u\in C$: compute $w_{16}(u)-\sum_{j=1}^{10}d_j w_{16-j}(u)$}
+\end{tabular}
+\end{center}
+All residuals are zero. The check is for one vector identity, not for a degree-ten annihilator of the whole matrix.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge17$, multiply \eqref{eq:vector} by $T^{n-17}$ and sum the coordinates. The result is $L_n=\sum_j d_j L_{n-j}$. Since the ten $d_j$ sum to $1$, the same equality holds after adding $6$ to each count. All widths on both sides are at least $7$, so Proposition~\ref{prop:bridge} applies. Multiplication by $64^n/48$ gives $b_j=64^jd_j$ for every $j$.
+
+At $n=16$, summing the coordinates of $w_{15}-\sum_j d_jw_{15-j}$ gives $-1\,664\,395\,776$. All counts still have width at least six. By the same scaling, the residual for $a_{16}$ is this number times $64^{16}/48$, which is nonzero.
+\end{proof}
+
+\section{Minimal eventual order}
+\begin{theorem}\label{thm:minimum}
+The least order of a homogeneous constant-coefficient recurrence for $(a_n)$ that holds for all sufficiently large $n$ is $10$, even with complex coefficients.
+\end{theorem}
+\begin{proof}
+Put $s_n=L_n+6$ for $n\ge2$. A recurrence of order $k$ for $a_n$ on a tail is equivalent to one of order $k$ for $s_n$: by Proposition~\ref{prop:bridge}, divide each lag-$j$ coefficient by $64^j$ when passing from $a_n$ to $s_n$.
+
+For $m\ge7$ let $H_m=(s_{m+i+j})_{0\le i,j<10}$. The residues of $s_7,\ldots,s_{25}$ modulo $101$, obtained by summing the transfer vectors and adding $6$, are
+\[
+\begin{gathered}
+73,41,30,34,57,74,2,47,60,54,\\
+2,64,13,87,77,92,4,82,51.
+\end{gathered}
+\]
+Elimination over $\mathbb{F}_{101}$ gives pivots $73,72,89,18,18,32,91,68,21,58$ for $H_7$ with one row swap, of the fourth and fifth rows at the fourth pivot. The negative of their product is $35$ modulo $101$, so $H_7$ is nonsingular over $\mathbb C$.
+
+The first nine rows of $H_{m+1}$ are the last nine rows of $H_m$. Its last row is $d_{10}$ times the first row of $H_m$ plus a linear combination of the other nine rows: in each column the recurrence for $s_n$ applies at $n=m+10+j\ge17$. Hence $\det H_{m+1}=-d_{10}\det H_m$. Since $d_{10}=4128\ne0$, all $H_m$ with $m\ge7$ are nonsingular. A recurrence of order $1\le k<10$ on a tail would express column $k$ of every sufficiently late $H_m$ in terms of columns $0$ through $k-1$, a contradiction. A recurrence of order zero would force a zero tail and is also excluded. Theorem~\ref{thm:main} supplies order $10$.
+\end{proof}
+
+\section{Hardin's three-color recurrence}
+Hardin's A233159 \cite[\textsc{Name}, \textsc{Formula}]{three} counts arrays on $\{0,1,2\}$ in which the same bonds exclude a sum of two. Changing each entry $x$ to $2-x$ in alternate columns is a bijection to the colorings counted by $L_n$: exactly one endpoint of every bond is changed, so the forbidden sum becomes equality. The earlier $g_6$ transfer identity \cite[\S2.2, (11)]{strip} therefore already implies the nine-lag upper bound; the onset and minimality below are sharp.
+
+\begin{corollary}\label{cor:three}
+For $n\ge16$, $L_n=\sum_{j=1}^9 q_jL_{n-j}$, where
+\[
+(q_j)_{j=1}^{9}=(30,-283,1038,-573,-6705,21056,-27636,17216,-4128).
+\]
+At $n=15$ the residual is $1\,664\,395\,776$. The least eventual order over $\mathbb C$ is nine.
+\end{corollary}
+\begin{proof}
+The same finite transfer calculation gives $w_{15}=\sum_{j=1}^9 q_jw_{15-j}$, and at power $14$ the corresponding residual vector has coordinate sum $1\,664\,395\,776$. Further powers of $T$ propagate the first identity to all $n\ge16$. To see why the order increases from nine to ten, set $Q(X)=X^9-\sum_{j=1}^9q_jX^{9-j}$. The ten-lag polynomial $X^{10}-\sum_{j=1}^{10}d_jX^{10-j}$ equals $(X-1)Q(X)$. More generally, any recurrence for $L_n$ of order at most eight would yield one of order at most nine for $L_n+6$: applying its polynomial in the forward shift to $L_n+6$ leaves a constant on a tail, which a further first difference kills. This contradicts Theorem~\ref{thm:minimum} and the scaling used in its proof.
+\end{proof}
+
+\section{Verification scope}
+In the pinned \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean}{Lean source}, \texttt{HardinA233261Literal.result} proves the recurrence of Theorem~\ref{thm:main} for the literal count \texttt{a} at every $n>16$; \texttt{HardinA233261Literal.counting\_bridge} proves Proposition~\ref{prop:bridge}. The pinned \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA233159Row.lean}{declaration \texttt{HardinA233159Row.result}} proves the nine-lag recurrence in Corollary~\ref{cor:three} for the sum-exclusion count at $n\ge16$. The two boundary failures and two minimal-order results use finite checks and written proofs. Only row six of A233256 is covered.
+
+\begin{thebibliography}{9}
+\bibitem{entry} R.~H. Hardin, \emph{A233261: Six-row antidiagonal arrays}, The On-Line Encyclopedia of Integer Sequences (2013), revision~8, \textsc{Name}, \textsc{Formula}, and \textsc{Author}. \url{https://oeis.org/A233261}. \href{https://github.com/oeis/oeisdata/blob/2066359a24c83163fd067fc54d1d20d143c5be69/seq/A233/A233261.seq}{Revision~8 sequence record}.
+\bibitem{parent} R.~H. Hardin, \emph{A233256: Antidiagonal array table}, The On-Line Encyclopedia of Integer Sequences (2013), \textsc{Formula}, empirical row~6. \url{https://oeis.org/A233256}.
+\bibitem{strip} H.~Ma and W.~Zhang, \emph{Hardin and Barker's strip-coloring formulas: an extension of Britnell and Wildon's enumeration}, version~2, November~23, 2026, \S2.2, equation~(11) and Corollary~5. \url{https://doi.org/10.5281/zenodo.24484265}.
+\bibitem{britnell} J.~R. Britnell and M.~Wildon, \emph{Bell numbers, partition moves and the eigenvalues of the random-to-top shuffle in Dynkin Types A, B and D}, arXiv:1507.04803, \S8. \url{https://arxiv.org/abs/1507.04803}.
+\bibitem{three} R.~H. Hardin, \emph{A233159: Six-row antidiagonal arrays over three colors}, The On-Line Encyclopedia of Integer Sequences (2013), revision~6, \textsc{Name} and \textsc{Formula}. \url{https://oeis.org/A233159}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

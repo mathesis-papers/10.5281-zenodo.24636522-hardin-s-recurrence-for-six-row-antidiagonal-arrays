@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 70752,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "2669de5191f123e7a89e0a047bf1f41d867573fb6088207c22ef819604969c93",
+      "sha256": "2669de5191f123e7a89e0a047bf1f41d867573fb6088207c22ef819604969c93"
+    },
+    "source": {
+      "bytes": 8770,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "72e4b059fafbd6a4488ab8392b3cefe6d2cace2eaee7413017c2d244349a6d09",
+      "sha256": "72e4b059fafbd6a4488ab8392b3cefe6d2cace2eaee7413017c2d244349a6d09"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We sharpen R. H. Hardin's ten-lag recurrence for widths n > 16 (OEIS A233261, revision 8, Formula). A direct column transfer recovers the recurrence and shows that it fails at width 16 and that no homogeneous constant-coefficient recurrence of smaller order holds even on a tail. The same calculation gives sharp onset and minimal eventual order for Hardin's related nine-lag recurrence for three colors.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA233261Literal.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 70752,
+      "sha256": "2669de5191f123e7a89e0a047bf1f41d867573fb6088207c22ef819604969c93",
+      "url": "/api/v1/collected-papers/hardin233261-antidiagonal-recurrence/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-29T20:32:31.621749568Z",
+    "record": "hardin233261-antidiagonal-recurrence",
+    "repository_name": "hardin233261-antidiagonal-recurrence",
+    "source": {
+      "bytes": 8770,
+      "sha256": "72e4b059fafbd6a4488ab8392b3cefe6d2cace2eaee7413017c2d244349a6d09",
+      "url": "/api/v1/collected-papers/hardin233261-antidiagonal-recurrence/files/source?version=2"
+    },
+    "title": "Hardin's recurrence for six-row antidiagonal arrays",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-29T20:32:31.621749568Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "hardin233261-antidiagonal-recurrence"
+  }
+}
