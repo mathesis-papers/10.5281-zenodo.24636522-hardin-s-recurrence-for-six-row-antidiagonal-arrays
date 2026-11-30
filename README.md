@@ -5,13 +5,15 @@
 We sharpen R. H. Hardin's ten-lag recurrence for widths n > 16 (OEIS A233261, revision 8, Formula). A direct column transfer recovers the recurrence and shows that it fails at width 16 and that no homogeneous constant-coefficient recurrence of smaller order holds even on a tail. The same calculation gives sharp onset and minimal eventual order for Hardin's related nine-lag recurrence for three colors.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24636523](https://doi.org/10.5281/zenodo.24636523)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24636522](https://doi.org/10.5281/zenodo.24636522)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [hardin233261-antidiagonal-recurrence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin233261-antidiagonal-recurrence?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Hardin's recurrence for six-row antidiagonal arrays. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin233261-antidiagonal-recurrence?version=2
+Haobo Ma, Wenlin Zhang (2026). Hardin's recurrence for six-row antidiagonal arrays. Mathesis, version 2. https://doi.org/10.5281/zenodo.24636523
 
 ## Statement progress
 
